@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ambition Academy Computer & Competition | Computer Lab & Exam Prep in Annada Chowk, Hazaribagh</title>
+  <style>
+    :root{
+      --bg:#060b14;
+      --surface:#0d1526;
+      --surface-2:#131f38;
+      --card:#ffffff;
+      --ink:#0f172a;
+      --text:#334155;
+      --muted:#64748b;
+      --line:#e2e8f0;
+      --dark-line:rgba(56,189,248,0.22);
+      --cyan:#0ea5e9;
+      --cyan-dark:#0284c7;
+      --cyan-glow:rgba(14,165,233,0.16);
+      --emerald:#10b981;
+      --emerald-dark:#059669;
+      --wa:#16a34a;
+      --amber:#f59e0b;
+      --ease:cubic-bezier(0.22,1,0.36,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+      background:#f1f5f9;
+      color:var(--text);
+      line-height:1.6;
+      padding-bottom:76px;
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    button,input,select{font-family:inherit}
+    .container{max-width:1060px;margin:0 auto;padding:0 16px}
+    .mono{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace}
+
+    /* DARK TECH HEADER */
+    .hdr{
+      position:sticky;top:0;z-index:120;
+      background:rgba(6,11,20,0.95);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--dark-line);
+      color:#f8fafc;
+    }
+    .hdr-in{
+      display:flex;align-items:center;justify-content:space-between;
+      min-height:62px;gap:10px;
+    }
+    .brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+    .brand-icon{
+      width:38px;height:38px;border-radius:10px;
+      background:linear-gradient(135deg,var(--cyan),var(--emerald));
+      color:#04101d;font-weight:900;font-size:15px;
+      display:grid;place-items:center;
+      box-shadow:0 0 16px rgba(14,165,233,0.35);
+    }
+    .brand-name{display:block;font-size:14px;font-weight:800;color:#fff;line-height:1.15}
+    .brand-sub{display:block;font-size:11px;color:#38bdf8;font-weight:600}
+
+    .hdr-actions{display:flex;align-items:center;gap:6px}
+    .h-pill{
+      padding:7px 11px;border-radius:8px;font-size:12px;font-weight:700;
+      border:1px solid rgba(148,163,184,0.28);background:rgba(255,255,255,0.06);color:#e2e8f0;
+    }
+    .h-pill.cta{
+      background:var(--emerald);border-color:var(--emerald);color:#04101d;font-weight:800;
+    }
+    .burger{
+      width:38px;height:38px;border-radius:8px;border:1px solid rgba(148,163,184,0.28);
+      background:rgba(255,255,255,0.06);color:#fff;font-size:18px;cursor:pointer;
+      display:grid;place-items:center;
+    }
+
+    /* SLIDE DRAWER */
+    .backdrop{
+      position:fixed;inset:0;background:rgba(2,6,23,0.65);
+      opacity:0;pointer-events:none;z-index:200;transition:opacity 0.25s var(--ease);
+    }
+    .backdrop.open{opacity:1;pointer-events:auto}
+    .drawer{
+      position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);
+      background:var(--bg);color:#f8fafc;z-index:210;padding:20px;
+      border-left:1px solid var(--dark-line);
+      transform:translateX(100%);transition:transform 0.3s var(--ease);
+      display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .drawer.open{transform:translateX(0)}
+    .drawer-list{list-style:none;display:grid;gap:8px;margin-top:16px}
+    .drawer-list a{
+      display:block;padding:12px 14px;border-radius:10px;
+      background:var(--surface);border:1px solid var(--dark-line);
+      color:#e2e8f0;font-size:14px;font-weight:700;
+    }
+
+    /* CYBER LAB HERO */
+    .hero{
+      background:
+        radial-gradient(circle at 88% 18%, rgba(16,185,129,0.18), transparent 42%),
+        radial-gradient(circle at 12% 80%, rgba(14,165,233,0.22), transparent 45%),
+        linear-gradient(160deg,#050911 0%,#0b1528 58%,#0f223d 100%);
+      color:#f8fafc;padding:28px 0 34px;border-bottom:1px solid var(--dark-line);
+    }
+    .status-bar{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(14,165,233,0.12);border:1px solid rgba(56,189,248,0.35);
+      color:#7dd3fc;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;
+      margin-bottom:12px;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:50%;background:var(--emerald);
+      box-shadow:0 0 8px var(--emerald);
+    }
+    .hero h1{
+      font-size:27px;line-height:1.18;font-weight:900;letter-spacing:-0.4px;margin-bottom:8px;
+    }
+    .hero h1 span{color:#38bdf8}
+    .hero-sub{
+      font-size:15px;font-weight:700;color:#6ee7b7;margin-bottom:12px;
+    }
+    .hero p{font-size:14px;color:#cbd5e1;max-width:740px;margin-bottom:18px}
+
+    /* TERMINAL METRIC STRIP */
+    .term-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px;
+    }
+    .term-box{
+      background:rgba(13,21,38,0.88);border:1px solid var(--dark-line);
+      border-radius:12px;padding:10px 12px;
+    }
+    .term-k{font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.6px;display:block}
+    .term-v{font-size:14px;font-weight:800;color:#fff;margin-top:2px;display:block}
+
+    .hero-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      padding:12px 16px;border-radius:10px;font-size:14px;font-weight:800;
+      border:0;cursor:pointer;transition:transform 0.2s var(--ease),opacity 0.2s var(--ease);
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-cyan{background:var(--cyan);color:#04101d}
+    .btn-emerald{background:var(--emerald);color:#04101d}
+    .btn-wa{background:var(--wa);color:#fff}
+    .btn-dark{background:var(--surface);color:#f8fafc;border:1px solid var(--dark-line)}
+    .btn-ghost{background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.22)}
+
+    /* QUICK CONTACT BAR */
+    .quick-wrap{margin-top:-18px;position:relative;z-index:20}
+    .quick-card{
+      background:#fff;border:1px solid var(--line);border-radius:14px;
+      padding:12px;box-shadow:0 10px 24px rgba(15,23,42,0.08);
+      display:grid;grid-template-columns:1fr 1fr;gap:8px;
+    }
+    .q-link{
+      display:flex;align-items:center;justify-content:center;gap:7px;
+      padding:11px 12px;border-radius:10px;font-size:13px;font-weight:800;
+      background:#f0f9ff;color:var(--cyan-dark);border:1px solid #bae6fd;
+    }
+    .q-link.addr{
+      grid-column:1 / -1;background:#ecfdf5;color:#065f46;border-color:#a7f3d0;
+    }
+
+    /* TRACK SELECTOR (COMPUTER LAB VS COMPETITION) */
+    .sec{padding:22px 0 12px}
+    .sec-tag{
+      display:inline-block;font-size:11px;font-weight:800;letter-spacing:0.8px;
+      text-transform:uppercase;color:var(--cyan-dark);background:#e0f2fe;
+      padding:4px 9px;border-radius:6px;margin-bottom:6px;
+    }
+    .sec-title{font-size:22px;font-weight:900;color:var(--ink);margin-bottom:4px}
+    .sec-desc{font-size:13px;color:var(--muted);margin-bottom:14px}
+
+    .track-tabs{
+      display:grid;grid-template-columns:1fr 1fr;gap:8px;
+      background:#e2e8f0;padding:5px;border-radius:12px;margin-bottom:14px;
+    }
+    .t-tab{
+      padding:11px 10px;border-radius:9px;border:0;background:transparent;
+      font-size:13px;font-weight:800;color:var(--text);cursor:pointer;
+      transition:background 0.2s var(--ease),color 0.2s var(--ease);
+    }
+    .t-tab.active{
+      background:var(--bg);color:#38bdf8;box-shadow:0 3px 10px rgba(15,23,42,0.16);
+    }
+
+    .track-panel{display:none}
+    .track-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .mod-card{
+      background:#fff;border:1px solid var(--line);border-top:3px solid var(--cyan);
+      border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+    }
+    .mod-card.comp{border-top-color:var(--emerald)}
+    .mod-code{font-size:11px;font-weight:800;color:var(--cyan-dark)}
+    .mod-card.comp .mod-code{color:var(--emerald-dark)}
+    .mod-title{font-size:14px;font-weight:800;color:var(--ink);line-height:1.25}
+    .mod-meta{font-size:12px;color:var(--muted)}
+    .mod-btn{
+      align-self:flex-start;padding:6px 10px;border-radius:7px;font-size:11px;font-weight:800;
+      background:#f0f9ff;color:var(--cyan-dark);border:1px solid #bae6fd;cursor:pointer;
+    }
+
+    /* LAB SHIFT & DEMO BOOKING */
+    .booking-shell{
+      background:var(--bg);color:#f8fafc;border-radius:18px;padding:20px;
+      border:1px solid var(--dark-line);box-shadow:0 14px 30px rgba(6,11,20,0.18);
+    }
+    .booking-shell h2{font-size:21px;font-weight:900;color:#fff;margin-bottom:4px}
+    .booking-shell p{font-size:13px;color:#94a3b8;margin-bottom:14px}
+
+    .shift-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+    .s-chip{
+      padding:7px 10px;border-radius:8px;font-size:11px;font-weight:700;
+      background:var(--surface);border:1px solid var(--dark-line);color:#cbd5e1;cursor:pointer;
+    }
+    .s-chip.picked{
+      background:rgba(16,185,129,0.18);border-color:var(--emerald);color:#6ee7b7;
+    }
+
+    .f-row{margin-bottom:12px}
+    .f-row label{display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px}
+    .f-row input,.f-row select{
+      width:100%;padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);
+      background:var(--surface);color:#fff;font-size:14px;
+    }
+    .f-row input::placeholder{color:#64748b}
+    .f-row input:focus,.f-row select:focus{outline:none;border-color:var(--cyan)}
+    .err-box{
+      display:none;background:rgba(239,68,68,0.15);border:1px solid rgba(248,113,113,0.45);
+      color:#fecaca;padding:9px 12px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:10px;
+    }
+    .err-box.show{display:block}
+    .submit-lab{
+      width:100%;padding:13px;border-radius:10px;border:0;
+      background:linear-gradient(135deg,var(--cyan),var(--emerald));
+      color:#04101d;font-size:15px;font-weight:900;cursor:pointer;
+    }
+
+    /* REVIEWS */
+    .rev-list{display:grid;gap:10px}
+    .rev-item{
+      background:#fff;border:1px solid var(--line);border-left:4px solid var(--emerald);
+      border-radius:12px;padding:14px;
+    }
+    .rev-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+    .stars{color:var(--amber);font-size:13px;font-weight:900}
+    .rev-badge{font-size:11px;font-weight:700;color:#065f46;background:#d1fae5;padding:2px 8px;border-radius:999px}
+    .rev-q{font-size:13px;color:var(--ink);font-weight:600}
+
+    /* LOCATION CARD */
+    .loc-box{
+      background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;
+    }
+    .loc-head{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+    .loc-text{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:6px}
+    .loc-hours{font-size:12px;color:var(--text);margin-bottom:12px}
+    .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}
+    .map-frame{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
+    .map-frame iframe{width:100%;height:210px;border:0;display:block}
+
+    /* FOOTER */
+    .foot{
+      background:var(--bg);color:#94a3b8;padding:24px 0;font-size:12px;
+      border-top:1px solid var(--dark-line);margin-top:18px;
+    }
+    .foot strong{color:#fff;font-size:15px;display:block;margin-bottom:4px}
+
+    /* STICKY BOTTOM BAR */
+    .dock{
+      position:fixed;left:0;right:0;bottom:0;z-index:150;
+      background:rgba(6,11,20,0.96);backdrop-filter:blur(10px);
+      border-top:1px solid var(--dark-line);
+      display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px;padding:8px 10px;
+    }
+    .dock a{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:7px 4px;border-radius:9px;font-size:12px;font-weight:800;
+    }
+    .d-call{background:var(--surface);color:#38bdf8;border:1px solid var(--dark-line)}
+    .d-wa{background:rgba(22,163,74,0.18);color:#4ade80;border:1px solid rgba(74,222,128,0.3)}
+    .d-book{background:linear-gradient(135deg,var(--cyan),var(--emerald));color:#04101d}
+
+    @media(min-width:768px){
+      .hero h1{font-size:34px}
+      .track-panel.active{grid-template-columns:repeat(4,1fr)}
+      .rev-list{grid-template-columns:repeat(3,1fr)}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP TECH HEADER -->
+  <header class="hdr">
+    <div class="container hdr-in">
+      <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <div class="brand-icon mono">&lt;/&gt;</div>
+        <div>
+          <span class="brand-name">Ambition Academy Computer &amp; Competition</span>
+          <span class="brand-sub">Annada Chowk, Hazaribagh &middot; 4.8 &#9733; (155 Reviews)</span>
+        </div>
+      </div>
+
+      <div class="hdr-actions">
+        <a class="h-pill" href="#tracks">Courses</a>
+        <a class="h-pill cta" href="#lab-booking">Free Demo</a>
+        <button aria-label="Menu" class="burger" onclick="toggleDrawer(true)" type="button">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLIDE DRAWER -->
+  <div class="backdrop" id="drawerBg" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawerBox">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--dark-line);">
+        <strong style="font-size:14px;">Ambition Academy</strong>
+        <button onclick="toggleDrawer(false)" style="width:32px;height:32px;border-radius:8px;border:1px solid var(--dark-line);background:var(--surface);color:#fff;cursor:pointer;" type="button">&#10005;</button>
+      </div>
+      <ul class="drawer-list">
+        <li><a href="#tracks" onclick="toggleDrawer(false);switchTrack('comp')">Computer Practical Courses</a></li>
+        <li><a href="#tracks" onclick="toggleDrawer(false);switchTrack('exam')">Competition Exam Batches</a></li>
+        <li><a href="#lab-booking" onclick="toggleDrawer(false)">Book Practical Lab / Demo Slot</a></li>
+        <li><a href="#reviews" onclick="toggleDrawer(false)">Student Reviews (4.8 &#9733;)</a></li>
+        <li><a href="#location" onclick="toggleDrawer(false)">Annada Chowk, Hazaribagh Address</a></li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:8px;">
+      <a class="btn btn-dark" href="tel:08603865726">Call: 086038 65726</a>
+      <a class="btn btn-wa" href="https://wa.me/918603865726">WhatsApp Desk</a>
+    </div>
+  </aside>
+
+  <!-- CYBER LAB HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="status-bar mono"><span class="dot"></span> PRACTICAL LAB + COMPETITION PREP &middot; HAZARIBAGH</div>
+      <h1>Ambition Academy <span>Computer &amp; Competition</span></h1>
+      <div class="hero-sub">Hands-on Computer Lab Training, Extra Classes Support &amp; Competitive Exam Coaching</div>
+      <p>Learn practical computer skills and prepare for competitive exams in a supportive, tension-free environment near Annada College, Annada Chowk, Hazaribagh, Jharkhand 825301.</p>
+
+      <div class="term-grid">
+        <div class="term-box">
+          <span class="term-k mono">RATING</span>
+          <span class="term-v">4.8 &#9733; (155)</span>
+        </div>
+        <div class="term-box">
+          <span class="term-k mono">LAB HOURS</span>
+          <span class="term-v">7 AM &ndash; 7 PM</span>
+        </div>
+        <div class="term-box">
+          <span class="term-k mono">CAMPUS</span>
+          <span class="term-v">Annada Chowk</span>
+        </div>
+      </div>
+
+      <div class="hero-btns">
+        <a class="btn btn-cyan" href="#lab-booking">Book Lab / Demo</a>
+        <a class="btn btn-ghost" href="#tracks">Explore Tracks</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK CONTACT BAR -->
+  <div class="quick-wrap">
+    <div class="container">
+      <div class="quick-card">
+        <a class="q-link" href="tel:08603865726">&#9742; Call: 086038 65726</a>
+        <a class="q-link" href="https://wa.me/918603865726">&#128172; WhatsApp Inquiry</a>
+        <a class="q-link addr" href="#location">&#128205; Sagar Book Depot, Sumitra Sadan, Annada Chowk, Near Annada College Left, Hazaribagh 825301</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DUAL-TRACK COURSE EXPLORER -->
+  <section class="sec" id="tracks">
+    <div class="container">
+      <span class="sec-tag mono">DUAL-TRACK PROGRAMS</span>
+      <h2 class="sec-title">Choose Computer Lab or Competition Track</h2>
+      <p class="sec-desc">Switch between practical computer batches and competitive exam preparation.</p>
+
+      <div class="track-tabs" role="tablist">
+        <button class="t-tab active" id="tabComp" onclick="switchTrack('comp')" type="button">&#128187; Computer Classes</button>
+        <button class="t-tab" id="tabExam" onclick="switchTrack('exam')" type="button">&#127919; Competition Prep</button>
+      </div>
+
+      <!-- COMPUTER TRACK -->
+      <div class="track-panel active" id="panelComp">
+        <div class="mod-card">
+          <div>
+            <span class="mod-code mono">LAB-01 &middot; PRACTICAL</span>
+            <div class="mod-title">Computer Fundamentals &amp; MS Office</div>
+            <div class="mod-meta">Hands-on desktop practice, Word, Excel, PowerPoint &amp; Internet skills</div>
+          </div>
+          <button class="mod-btn" onclick="pickCourse('Computer Fundamentals & MS Office')" type="button">Select Batch &rarr;</button>
+        </div>
+
+        <div class="mod-card">
+          <div>
+            <span class="mod-code mono">LAB-02 &middot; DIPLOMA</span>
+            <div class="mod-title">DCA / ADCA Computer Course</div>
+            <div class="mod-meta">Step-by-step computer applications with regular practical lab sessions</div>
+          </div>
+          <button class="mod-btn" onclick="pickCourse('DCA / ADCA Computer Course')" type="button">Select Batch &rarr;</button>
+        </div>
+
+        <div class="mod-card">
+          <div>
+            <span class="mod-code mono">LAB-03 &middot; ACCOUNTING</span>
+            <div class="mod-title">Tally &amp; Office Automation</div>
+            <div class="mod-meta">Practical accounting entries, billing, and office data management</div>
+          </div>
+          <button class="mod-btn" onclick="pickCourse('Tally & Office Automation')" type="button">Select Batch &rarr;</button>
+        </div>
+
+        <div class="mod-card">
+          <div>
+            <span class="mod-code mono">LAB-04 &middot; SKILL</span>
+            <div class="mod-title">Hindi &amp; English Typing + Extra Lab</div>
+            <div class="mod-meta">Speed &amp; accuracy practice for state/central clerical &amp; DEO exams</div>
+          </div>
+          <button class="mod-btn" onclick="pickCourse('Hindi & English Typing + Extra Lab')" type="button">Select Batch &rarr;</button>
+        </div>
+      </div>
+
+      <!-- COMPETITION TRACK -->
+      <div class="track-panel" id="panelExam">
+        <div class="mod-card comp">
+          <div>
+            <span class="mod-code mono">COMP-01 &middot; TARGET</span>
+            <div class="mod-title">SSC &amp; Railway Exam Coaching</div>
+            <div class="mod-meta">Maths, Reasoning, GK/GS foundation with regular practice sets</div>
+          </div>
+          <button class="mod-btn" onclick="pickCourse('SSC & Railway Exam Coaching')" type="button">Select Batch &rarr;</button>
+        </div>
+
+        <div class="mod-card comp">
+          <div>
+            <span class="mod-code mono">COMP-02 &middot; STATE</span>
+            <div class="mod-title">JSSC &amp; Jharkhand Competitive Exams</div>
+            <div class="mod-meta">Focused preparation and extra doubt classes for state exams</div>
+          </div>
+          <button class="mod-btn" onclick="pickCourse('JSSC & Jharkhand Competitive Exams')" type="button">Select Batch &rarr;</button>
+        </div>
+
+        <div class="mod-card comp">
+          <div>
+            <span class="mod-code mono">COMP-03 &middot; FOUNDATION</span>
+            <div class="mod-title">Quantitative Aptitude &amp; Reasoning</div>
+            <div class="mod-meta">Concept clarity from basics with personal teacher attention</div>
+          </div>
+          <button class="mod-btn" onclick="pickCourse('Quantitative Aptitude & Reasoning')" type="button">Select Batch &rarr;</button>
+        </div>
+
+        <div class="mod-card comp">
+          <div>
+            <span class="mod-code mono">COMP-04 &middot; SUPPORT</span>
+            <div class="mod-title">Extra Classes &amp; Doubt Facility</div>
+            <div class="mod-meta">Dedicated extra class support for weak topics and revision</div>
+          </div>
+          <button class="mod-btn" onclick="pickCourse('Extra Classes & Doubt Facility')" type="button">Select Batch &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DARK LAB SHIFT & DEMO BOOKING -->
+  <section class="sec" id="lab-booking">
+    <div class="container">
+      <div class="booking-shell">
+        <span class="mono" style="font-size:11px;color:#38bdf8;font-weight:700;">// INSTANT WHATSAPP DESK</span>
+        <h2>Book Computer Lab / Competition Demo</h2>
+        <p>Tap a preferred shift between 7:00 AM &ndash; 7:00 PM (Mon&ndash;Sat) and send your inquiry on WhatsApp.</p>
+
+        <div class="shift-chips" id="shiftChips">
+          <button class="s-chip picked" onclick="pickShift(this,'07:00 AM - 09:00 AM')" type="button">07:00 &ndash; 09:00 AM</button>
+          <button class="s-chip" onclick="pickShift(this,'09:00 AM - 11:00 AM')" type="button">09:00 &ndash; 11:00 AM</button>
+          <button class="s-chip" onclick="pickShift(this,'11:00 AM - 01:00 PM')" type="button">11:00 AM &ndash; 01:00 PM</button>
+          <button class="s-chip" onclick="pickShift(this,'03:00 PM - 05:00 PM')" type="button">03:00 &ndash; 05:00 PM</button>
+          <button class="s-chip" onclick="pickShift(this,'05:00 PM - 07:00 PM')" type="button">05:00 &ndash; 07:00 PM</button>
+        </div>
+
+        <div class="err-box" id="errBox"></div>
+
+        <form onsubmit="sendLabInquiry(event)">
+          <div class="f-row">
+            <label for="stName">Student Name *</label>
+            <input id="stName" placeholder="Enter student full name" required type="text">
+          </div>
+
+          <div class="f-row">
+            <label for="stPhone">Mobile / WhatsApp Number *</label>
+            <input id="stPhone" placeholder="10-digit mobile number" required type="tel">
+          </div>
+
+          <div class="f-row">
+            <label for="stCourse">Select Course / Batch *</label>
+            <select id="stCourse" required>
+              <option value="">Choose computer or competition course</option>
+              <option value="Computer Fundamentals & MS Office">Computer Fundamentals &amp; MS Office</option>
+              <option value="DCA / ADCA Computer Course">DCA / ADCA Computer Course</option>
+              <option value="Tally & Office Automation">Tally &amp; Office Automation</option>
+              <option value="Hindi & English Typing + Extra Lab">Hindi &amp; English Typing + Extra Lab</option>
+              <option value="SSC & Railway Exam Coaching">SSC &amp; Railway Exam Coaching</option>
+              <option value="JSSC & Jharkhand Competitive Exams">JSSC &amp; Jharkhand Competitive Exams</option>
+              <option value="Quantitative Aptitude & Reasoning">Quantitative Aptitude &amp; Reasoning</option>
+              <option value="Extra Classes & Doubt Facility">Extra Classes &amp; Doubt Facility</option>
+            </select>
+          </div>
+
+          <button class="submit-lab" type="submit">Book Demo on WhatsApp &rarr;</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENT REVIEWS -->
+  <section class="sec" id="reviews">
+    <div class="container">
+      <span class="sec-tag mono">4.8 &#9733; GOOGLE RATING (155 REVIEWS)</span>
+      <h2 class="sec-title">Why Students Trust Ambition Academy</h2>
+      <p class="sec-desc">Verified feedback from students in Hazaribagh.</p>
+
+      <div class="rev-list">
+        <div class="rev-item">
+          <div class="rev-top">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rev-badge">Verified Review</span>
+          </div>
+          <p class="rev-q">&ldquo;Best coaching, good teachers and extra classes facility.&rdquo;</p>
+        </div>
+
+        <div class="rev-item">
+          <div class="rev-top">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rev-badge">Computer Lab</span>
+          </div>
+          <p class="rev-q">&ldquo;The teachers of Ambition Academy treat the students like their own family. Here computer studies are done without any tension.&rdquo;</p>
+        </div>
+
+        <div class="rev-item">
+          <div class="rev-top">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rev-badge">Hazaribagh</span>
+          </div>
+          <p class="rev-q">&ldquo;4.8 star rating across 155 Google reviews near Annada College, Annada Chowk, Hazaribagh.&rdquo;</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION & MAP -->
+  <section class="sec" id="location">
+    <div class="container">
+      <span class="sec-tag mono">CAMPUS LOCATION</span>
+      <h2 class="sec-title">Visit Us at Annada Chowk, Hazaribagh</h2>
+
+      <div class="loc-box">
+        <div class="loc-head">Address</div>
+        <div class="loc-text">Sagar Book Depot, Sumitra Sadan, Annada Chowk, Near Annada College Hazaribagh Left, Hazaribagh, Jharkhand 825301</div>
+        <div class="loc-hours">Timings: <strong>Monday &ndash; Saturday, 7:00 AM &ndash; 7:00 PM</strong> (Sunday Closed)</div>
+
+        <a class="btn btn-cyan" href="https://maps.google.com/?q=Sagar+book+depot+Sumitra+Sadan+Annada+Chowk+Near+Annada+College+Hazaribagh+825301" rel="noopener" style="width:100%;" target="_blank">&#128205; Open in Google Maps</a>
+
+        <div class="loc-grid">
+          <a class="btn btn-dark" href="tel:08603865726">&#9742; 086038 65726</a>
+          <a class="btn btn-wa" href="https://wa.me/918603865726">&#128172; WhatsApp</a>
+        </div>
+
+        <div class="map-frame">
+          <iframe allowfullscreen="" loading="lazy" src="https://maps.google.com/maps?q=Sagar+book+depot+Sumitra+Sadan+Annada+Chowk+Near+Annada+College+Hazaribagh+825301&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Ambition Academy Computer & Competition Hazaribagh Map"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="container">
+      <strong>Ambition Academy Computer &amp; Competition</strong>
+      <p>Computer Classes, Practical Lab &amp; Competitive Exam Preparation in Hazaribagh, Jharkhand.</p>
+      <p style="margin-top:8px;">Sagar Book Depot, Sumitra Sadan, Annada Chowk, Near Annada College Left, Hazaribagh 825301 &middot; 086038 65726</p>
+    </div>
+  </footer>
+
+  <!-- STICKY BOTTOM DOCK -->
+  <nav aria-label="Quick Actions" class="dock">
+    <a class="d-call" href="tel:08603865726">&#9742; Call</a>
+    <a class="d-wa" href="https://wa.me/918603865726">&#128172; WhatsApp</a>
+    <a class="d-book" href="#lab-booking">&#128187; Book Demo</a>
+  </nav>
+
+  <script>
+    var chosenShift = '07:00 AM - 09:00 AM';
+
+    function toggleDrawer(open){
+      var d=document.getElementById('drawerBox');
+      var b=document.getElementById('drawerBg');
+      if(open){d.classList.add('open');b.classList.add('open');}
+      else{d.classList.remove('open');b.classList.remove('open');}
+    }
+
+    function switchTrack(track){
+      var tComp=document.getElementById('tabComp');
+      var tExam=document.getElementById('tabExam');
+      var pComp=document.getElementById('panelComp');
+      var pExam=document.getElementById('panelExam');
+      if(track==='comp'){
+        tComp.classList.add('active');tExam.classList.remove('active');
+        pComp.classList.add('active');pExam.classList.remove('active');
+      } else {
+        tExam.classList.add('active');tComp.classList.remove('active');
+        pExam.classList.add('active');pComp.classList.remove('active');
+      }
+    }
+
+    function pickCourse(courseName){
+      var sel=document.getElementById('stCourse');
+      if(sel){sel.value=courseName;}
+      var box=document.getElementById('lab-booking');
+      if(box){box.scrollIntoView({behavior:'smooth'});}
+    }
+
+    function pickShift(el,shiftText){
+      chosenShift=shiftText;
+      var chips=document.querySelectorAll('.s-chip');
+      chips.forEach(function(c){c.classList.remove('picked');});
+      el.classList.add('picked');
+    }
+
+    function sendLabInquiry(e){
+      e.preventDefault();
+      var name=document.getElementById('stName').value.trim();
+      var phone=document.getElementById('stPhone').value.trim();
+      var course=document.getElementById('stCourse').value;
+      var err=document.getElementById('errBox');
+
+      if(!name||!phone||!course){
+        err.textContent='Please enter student name, mobile number, and select a course.';
+        err.classList.add('show');
+        return;
+      }
+      err.classList.remove('show');
+
+      var msg="Hello Ambition Academy Computer & Competition (Annada Chowk, Hazaribagh),%0A*Computer Lab / Competition Demo Inquiry*%0A- Student Name: "+encodeURIComponent(name)+"%0A- Phone: "+encodeURIComponent(phone)+"%0A- Course: "+encodeURIComponent(course)+"%0A- Preferred Shift: "+encodeURIComponent(chosenShift);
+      window.open("https://wa.me/918603865726?text="+msg,"_blank");
+    }
+  </script>
+</body>
+</html>
